@@ -1,0 +1,7 @@
+
+dataset/
+*.txt
+# 忽略日志和 Python 缓存
+*.log
+__pycache__/
+.vscode/
