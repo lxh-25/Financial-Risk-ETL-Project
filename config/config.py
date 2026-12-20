@@ -14,21 +14,21 @@ FILES = {
         "path": BASE_DIR / "bank_detail_train.txt",
         "sep": ",",
         "header": 0,
-        "key": ["uid", "timespan"],
+        # 业务明细表，无唯一键；uid+timespan 会大量重复，不能当主键
     },
     "bill_detail": {
         "path": BASE_DIR / "bill_detail_train.txt",
         "sep": ",",
         "header": None,
         "names": ["uid", "bill_id"] + [f"bill_f{i}" for i in range(1, 14)],
-        "key": ["uid", "bill_id"],
+        # 业务明细表，无唯一键；uid+bill_id 会大量重复，不能当主键
     },
     "browse_history": {
         "path": BASE_DIR / "browse_history_train.txt",
         "sep": ",",
         "header": None,
         "names": ["uid", "timespan", "browse_type", "browse_count"],
-        "key": ["uid", "timespan", "browse_type"],
+        # 行为明细表，无唯一键；同 uid/timespan/type 可多次
     },
     "loan_time": {
         "path": BASE_DIR / "loan_time_train.txt",
